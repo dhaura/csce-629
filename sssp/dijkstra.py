@@ -94,6 +94,6 @@ for destination in [6, 8, 9, 15, 16, 22]:
         shortest_path.append(current_node)
         current_node = parents[current_node]
     shortest_path.reverse()
-    print('Shortest path to desitnation: ', destination, ' ', shortest_path, ' length: ', distances[destination])
+    print('Shortest path to desitnation: ', destination, ' path: ', shortest_path, ' distance: ', distances[destination])
 
-print('\nThe final most likely destination: ', shortest_path_destination, " length: ", shortest_path_length)
+print('\nThe final most likely destination: ', shortest_path_destination, ' distance: ', shortest_path_length)
