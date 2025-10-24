@@ -83,19 +83,17 @@ while not queue.is_empty():
 shortest_path_destination = None
 shortest_path_length = float('inf')
 
-for destintaion in [6, 8, 9, 15, 16, 22]:
-    if distances[destintaion] < shortest_path_length:
-        shortest_path_destination = destintaion
-        shortest_path_length = distances[destintaion]
+for destination in [6, 8, 9, 15, 16, 22]:
+    if distances[destination] < shortest_path_length:
+        shortest_path_destination = destination
+        shortest_path_length = distances[destination]
 
-shortest_path = []
-current_node = shortest_path_destination
-while current_node is not None:
-    shortest_path.append(current_node)
-    current_node = parents[current_node]
+    shortest_path = []
+    current_node = destination
+    while current_node is not None:
+        shortest_path.append(current_node)
+        current_node = parents[current_node]
+    shortest_path.reverse()
+    print('Shortest path to desitnation: ', destination, ' ', shortest_path, ' length: ', distances[destination])
 
-shortest_path.reverse()
-
-print('Shortest path destination: ', shortest_path_destination)
-print('Shortest path length: ', shortest_path_length)
-print('Shortest path: ', shortest_path)
+print('\nThe final most likely destination: ', shortest_path_destination, " length: ", shortest_path_length)
